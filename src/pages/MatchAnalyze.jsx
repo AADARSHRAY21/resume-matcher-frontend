@@ -20,7 +20,10 @@ function MatchAnalyze() {
     const file = e.target.files[0];
     e.target.value = ""; // lets you pick the same file again
     if (!file) return;
-
+    if (file.size > 5 * 1024 * 1024) {
+  setError("File is too large. Maximum size is 5 MB.");
+  return;
+}
     setError(null);
     setResult(null);
     setFileName("");
