@@ -29,7 +29,7 @@ const features = [
   {
     icon: Lock,
     title: 'Secure by default',
-    description: 'Your resume and match history sit behind JWT-secured accounts — nobody else can see them.',
+    description: 'Sign-in is protected with JWT, and uploaded resumes are not saved to our database. AI analysis sends your text to Google Gemini.',
   },
   {
     icon: Code2,
