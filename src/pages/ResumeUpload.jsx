@@ -3,6 +3,7 @@ import api from "../api/axiosConfig";
 import Card from "../components/ui/Card.jsx";
 import Button from "../components/ui/Button.jsx";
 import Loader from "../components/ui/Loader.jsx";
+import errorMessage from "../api/errorMessage";
 
 function ResumeUpload() {
   const [file, setFile] = useState(null);
@@ -31,7 +32,7 @@ function ResumeUpload() {
       const response = await api.post("/resume/upload", formData);
       setResult(response.data);
     } catch (err) {
-      setError(err.response?.data?.message || "Resume upload failed");
+      setError(errorMessage(err, "Resume upload failed"));
     } finally {
       setLoading(false);
     }

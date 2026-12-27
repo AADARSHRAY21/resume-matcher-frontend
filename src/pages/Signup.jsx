@@ -5,6 +5,7 @@ import Card from "../components/ui/Card.jsx";
 import Input from "../components/ui/Input.jsx";
 import Button from "../components/ui/Button.jsx";
 import PageTransition from "../components/motion/PageTransition";
+import errorMessage from "../api/errorMessage";
 
 function Signup() {
   const [email, setEmail] = useState("");
@@ -22,7 +23,7 @@ function Signup() {
       localStorage.setItem("token", response.data.token);
       navigate("/resume-upload");
     } catch (err) {
-      setError(err.response?.data?.message || "Signup failed");
+      setError(errorMessage(err, "Signup failed"));
     } finally {
       setLoading(false);
     }

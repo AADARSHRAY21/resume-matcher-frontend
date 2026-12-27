@@ -4,6 +4,7 @@ import Card from "../components/ui/Card.jsx";
 import Textarea from "../components/ui/Textarea.jsx";
 import Button from "../components/ui/Button.jsx";
 import Loader from "../components/ui/Loader.jsx";
+import errorMessage from "../api/errorMessage";
 
 function JdUpload() {
   const [jobDescription, setJobDescription] = useState("");
@@ -20,7 +21,7 @@ function JdUpload() {
       const response = await api.post("/jd/upload", { jobDescription });
       setResult(response.data);
     } catch (err) {
-      setError(err.response?.data?.message || "JD upload failed");
+      setError(errorMessage(err, "JD upload failed"));
     } finally {
       setLoading(false);
     }

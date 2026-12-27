@@ -6,6 +6,7 @@ import Button from "../components/ui/Button.jsx";
 import Loader from "../components/ui/Loader.jsx";
 import MatchResultsKeyword from "../components/results/MatchResultsKeyword.jsx";
 import MatchResultsAI from "../components/results/MatchResultsAI.jsx";
+import errorMessage from "../api/errorMessage";
 
 function MatchAnalyze() {
   const [resumeText, setResumeText] = useState("");
@@ -31,7 +32,7 @@ function MatchAnalyze() {
       setResult(response.data);
       setResultType(type);
     } catch (err) {
-      setError(err.response?.data?.message || err.response?.data || "Match analysis failed");
+      setError(errorMessage(err, "Match analysis failed"));
     } finally {
       setLoadingType(null);
     }

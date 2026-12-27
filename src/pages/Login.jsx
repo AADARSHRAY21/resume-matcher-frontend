@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import api from "../api/axiosConfig";
 import Card from "../components/ui/Card.jsx";
 import Input from "../components/ui/Input.jsx";
 import Button from "../components/ui/Button.jsx";
 import PageTransition from "../components/motion/PageTransition";
+import errorMessage from "../api/errorMessage";
 
 function Login() {
   const [email, setEmail] = useState("");
@@ -12,6 +13,7 @@ function Login() {
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -22,7 +24,7 @@ function Login() {
       localStorage.setItem("token", response.data.token);
       navigate("/resume-upload");
     } catch (err) {
-      setError(err.response?.data?.message || "Login failed");
+      setError(errorMessage(err, "Login failed"));
     } finally {
       setLoading(false);
     }
@@ -52,6 +54,9 @@ function Login() {
               {loading ? "Logging in..." : "Log In"}
             </Button>
           </form>
+          {searchParams.has("expired") && !error && (
+  <p className="text-sm text-gap">Your session expired. Please log in again.</p>
+)}
           {error && <p className="text-sm text-gap">{error}</p>}
           <p className="text-sm text-text-muted text-center">
             Don't have an account?{" "}
