@@ -4,8 +4,6 @@ import ProtectedLayout from "./components/ProtectedLayout.jsx";
 import Landing from "./pages/Landing.jsx";
 import Login from "./pages/Login.jsx";
 import Signup from "./pages/Signup.jsx";
-import ResumeUpload from "./pages/ResumeUpload.jsx";
-import JdUpload from "./pages/JdUpload.jsx";
 import MatchAnalyze from "./pages/MatchAnalyze.jsx";
 import ResumeGuide from "./pages/ResumeGuide.jsx";
 import LayoffsTracker from "./pages/LayoffsTracker.jsx";
@@ -30,10 +28,10 @@ function AppShell() {
         <Route path="/layoffs-tracker" element={<LayoffsTracker />} />
 
         <Route element={<ProtectedLayout />}>
-          <Route path="/resume-upload" element={<ResumeUpload />} />
-          <Route path="/jd-upload" element={<JdUpload />} />
-          <Route path="/match" element={<MatchAnalyze />} />
-        </Route>
+  <Route path="/match" element={<MatchAnalyze />} />
+</Route>
+<Route path="/resume-upload" element={<Navigate to="/match" replace />} />
+<Route path="/jd-upload" element={<Navigate to="/match" replace />} />
 
         <Route
           path="/"

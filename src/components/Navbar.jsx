@@ -17,8 +17,6 @@ export default function Navbar() {
   return (
     <nav className="fixed top-0 left-0 right-0 z-30 flex items-center justify-between px-6 py-3 pr-20 bg-panel/80 backdrop-blur border-b border-line">
       <div className="flex items-center gap-2">
-        <NavLink to="/resume-upload" className={linkClass}>Resume</NavLink>
-        <NavLink to="/jd-upload" className={linkClass}>Job Description</NavLink>
         <NavLink to="/match" className={linkClass}>Match</NavLink>
       </div>
       <MotionButton
