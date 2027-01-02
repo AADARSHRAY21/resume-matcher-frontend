@@ -3,32 +3,29 @@ import { useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 
 export default function NavDropdown({ label, width = 860, children }) {
-  const [open, setOpen] = useState(false);
+  // remember which history entry the menu was opened on, so navigating closes it
+  const [openAt, setOpenAt] = useState(null);
   const wrapRef = useRef(null);
   const timer = useRef(null);
-  const { pathname } = useLocation();
+  const { key } = useLocation();
+  const open = openAt === key;
 
   const show = () => {
     clearTimeout(timer.current);
-    setOpen(true);
+    setOpenAt(key);
   };
   const hide = () => {
     clearTimeout(timer.current);
-    timer.current = setTimeout(() => setOpen(false), 120);
+    timer.current = setTimeout(() => setOpenAt(null), 120);
   };
-  const close = () => setOpen(false);
-
-  // close on route change
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+  const close = () => setOpenAt(null);
 
   // close on Esc / click outside
   useEffect(() => {
     if (!open) return;
-    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    const onKey = (e) => e.key === "Escape" && setOpenAt(null);
     const onDown = (e) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target)) setOpen(false);
+      if (wrapRef.current && !wrapRef.current.contains(e.target)) setOpenAt(null);
     };
     document.addEventListener("keydown", onKey);
     document.addEventListener("mousedown", onDown);
